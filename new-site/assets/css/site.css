@@ -370,30 +370,31 @@ p { margin: 0 0 1em; }
 
 [data-theme="dark"] {
   color-scheme: dark;
+  /* dark mode built on the same softened royal blue (D1), not navy */
   --link: #a9bdea;
-  --primary-container: #263d68;
+  --primary-container: #2c4677;
   --on-primary-container: #dbe4f7;
   --secondary-container: #3a2f18;
-  --surface: #0f1722;
-  --surface-container-low: #141e2b;
-  --surface-container: #1d2938;
-  --surface-dark: #0a1019;
-  --on-surface: #e6ebf1;
-  --on-surface-variant: #a3afbf;
-  --outline: #2b3848;
-  --focus: #79a8ff;
-  --card: #172231;
-  --row-alt: #152030;
-  --header-bg: rgba(15, 23, 34, .9);
+  --surface: #131c30;
+  --surface-container-low: #18233a;
+  --surface-container: #213052;
+  --surface-dark: #1f3563;
+  --on-surface: #e8edf6;
+  --on-surface-variant: #a9b5cc;
+  --outline: #2f3f61;
+  --focus: #8fb0ff;
+  --card: #1a2640;
+  --row-alt: #1c2943;
+  --header-bg: rgba(19, 28, 48, .9);
 }
 [data-theme="dark"] .hero__badge::before { background: var(--link); }
 [data-theme="dark"] .section--dark { border-block: 1px solid var(--outline); }
-[data-theme="dark"] .cta-band, [data-theme="dark"] .countdown, [data-theme="dark"] .prayer__head { background: #2f4f8c; }
+[data-theme="dark"] .cta-band, [data-theme="dark"] .countdown, [data-theme="dark"] .prayer__head { background: #36599b; }
 [data-theme="dark"] .card--tint { background: var(--surface-container); }
 
 /* ---------- address card (replaces the map) ---------- */
 .address-card { background: var(--primary); color: #fff; border-radius: var(--r-xl); padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 6px; }
-[data-theme="dark"] .address-card { background: #2f4f8c; }
+[data-theme="dark"] .address-card { background: #36599b; }
 .address-card .eyebrow { color: var(--secondary); }
 .address-card address { font: 500 clamp(1.6rem, 3vw, 2.2rem)/1.2 var(--font-display); font-style: normal; letter-spacing: -0.015em; margin-bottom: 22px; }
 .address-card .btn-row .btn--outline { color: #fff; border-color: rgba(255,255,255,.35); }
