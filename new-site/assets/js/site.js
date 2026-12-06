@@ -301,6 +301,18 @@
       });
     });
 
+    // phone action bar: tuck away while scrolling down, return on scroll up
+    var bar = $(".actionbar");
+    if (bar) {
+      var lastY = window.scrollY;
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY, d = y - lastY;
+        if (Math.abs(d) < 6) return;
+        bar.classList.toggle("is-hidden", d > 0 && y > 120);
+        lastY = y;
+      }, { passive: true });
+    }
+
     // timetable: hide the right-edge fade once scrolled to the end
     var outer = $("[data-timetable-outer]");
     if (outer) {
