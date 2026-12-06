@@ -278,6 +278,31 @@
       b.addEventListener("click", function () { copyText(b.getAttribute("data-copy"), b.getAttribute("data-copy-msg") || "Copied"); });
     });
     setText("[data-year]", String(new Date().getFullYear()));
+
+    // light / dark switch (choice is remembered on this device)
+    var root = document.documentElement;
+    $$("[data-theme-toggle]").forEach(function (t) {
+      var sync = function () {
+        var dark = root.getAttribute("data-theme") === "dark";
+        t.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        t.setAttribute("aria-pressed", String(dark));
+      };
+      sync();
+      t.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        sync();
+      });
+    });
+
+    // timetable: hide the right-edge fade once scrolled to the end
+    var outer = $("[data-timetable-outer]");
+    if (outer) {
+      var sc = outer.querySelector(".timetable-wrap");
+      var edge = function () { outer.classList.toggle("is-end", sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 4); };
+      sc.addEventListener("scroll", edge, { passive: true }); edge();
+    }
   }
 
   initUI();
