@@ -2,7 +2,7 @@
 """Build new-site/*.html from src/pages/*.html + src/_layout.html.
 
 Page files start with a metadata comment:
-    <!-- title: About Us | description: ... | og: exterior -->
+    <!-- title: About Us | description: ... -->
 
 Placeholders inside pages:
     {{img name | alt text | class | sizes | eager}}  -> responsive <img> (WebP 800/1600)
@@ -18,6 +18,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "new-site")
 IMG = os.path.join(OUT, "assets", "img")
+
+# Full web address of the live site. Link previews (iMessage, WhatsApp, Facebook)
+# need absolute URLs. Change this to https://masjidattaqwa.org when the domain moves.
+SITE_URL = "https://masjidbeta1.netlify.app"
 
 NAV = [("index", "Home"), ("prayer-times", "Prayer Times"), ("about", "About"),
        ("programs", "Programs"), ("expansion", "Expansion"), ("contact", "Contact")]
@@ -107,7 +111,8 @@ def main():
             title += " — Masjid At-Taqwa"
         html = (layout.replace("{{title}}", title)
                 .replace("{{description}}", meta.get("description", ""))
-                .replace("{{og_image}}", meta.get("og", "exterior"))
+                .replace("{{site_url}}", SITE_URL)
+                .replace("{{page_url}}", SITE_URL + ("/" if slug == "index" else "/" + fname))
                 .replace("{{nav}}", nav)
                 .replace("{{content}}", body.strip()))
         with open(os.path.join(OUT, fname), "w") as f:
