@@ -8,10 +8,10 @@
    * EDIT HERE — campaign figures (one place; every page reads these)
    * ------------------------------------------------------------------ */
   var CAMPAIGN = {
-    raised: 100000,
-    goal: 250000,                 // Phase 2 goal
-    propertyPrice: 1250000,
-    deadline: "2027-01-30",       // Saturday, January 30, 2027
+    raised: 550000,               // raised so far (shown as "$550,000+")
+    goal: 700000,                 // next milestone
+    total: 1300000,               // overall goal to complete the masjid
+    deadline: "",                 // optional "YYYY-MM-DD"; leave empty for no deadline
   };
 
   /* Hadith of the day — authentic narrations with references.
@@ -237,15 +237,20 @@
   function initCampaign() {
     var pct = Math.round((CAMPAIGN.raised / CAMPAIGN.goal) * 100);
     var left = Math.max(0, CAMPAIGN.goal - CAMPAIGN.raised);
-    var days = Math.ceil((at(CAMPAIGN.deadline, "23:59") - nowLocal()) / 86400000);
-    setText("[data-c-raised]", money(CAMPAIGN.raised));
+    var totalPct = Math.round((CAMPAIGN.raised / CAMPAIGN.total) * 100);
+    setText("[data-c-raised]", money(CAMPAIGN.raised) + "+");
     setText("[data-c-goal]", money(CAMPAIGN.goal));
     setText("[data-c-left]", money(left));
-    setText("[data-c-price]", money(CAMPAIGN.propertyPrice));
+    setText("[data-c-total]", money(CAMPAIGN.total));
+    setText("[data-c-total-short]", "$" + (CAMPAIGN.total / 1e6).toFixed(1).replace(/\.0$/, "") + "M");
     setText("[data-c-pct]", pct + "%");
-    setText("[data-c-deadline]", longDate(CAMPAIGN.deadline, { weekday: "long", month: "long", day: "numeric", year: "numeric" }));
-    setText("[data-c-days]", days > 0 ? days + " days left" : "Deadline reached");
-    setText("[data-c-daysnum]", String(Math.max(0, days)));
+    setText("[data-c-total-pct]", totalPct + "%");
+    if (CAMPAIGN.deadline) {
+      var days = Math.ceil((at(CAMPAIGN.deadline, "23:59") - nowLocal()) / 86400000);
+      setText("[data-c-days]", days > 0 ? days + " days left" : "Deadline reached");
+    } else {
+      setText("[data-c-days]", totalPct + "% of the " + money(CAMPAIGN.total) + " overall goal");
+    }
     $$("[data-c-bar]").forEach(function (bar) {
       bar.parentElement.setAttribute("aria-valuenow", pct);
       requestAnimationFrame(function () { setTimeout(function () { bar.style.width = Math.min(pct, 100) + "%"; }, 150); });
