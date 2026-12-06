@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayer Times — Masjid At-Taqwa</title>
+<meta name="description" content="Daily adhan and iqamah times and the monthly prayer timetable for Masjid At-Taqwa, Ypsilanti / Ann Arbor.">
+<meta name="theme-color" content="#14243a">
+<link rel="icon" href="assets/img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prayer Times — Masjid At-Taqwa">
+<meta property="og:description" content="Daily adhan and iqamah times and the monthly prayer timetable for Masjid At-Taqwa, Ypsilanti / Ann Arbor.">
+<meta property="og:image" content="assets/img/prayer-hall.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&text=%EF%B7%BA%EF%B7%BB&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Mosque","name":"Masjid At-Taqwa","url":"https://masjidattaqwa.org/","telephone":"+1-734-837-2198","email":"info@masjidattaqwa.org","address":{"@type":"PostalAddress","streetAddress":"272 N Hewitt Rd","addressLocality":"Ypsilanti","addressRegion":"MI","postalCode":"48197","addressCountry":"US"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="strip" role="region" aria-label="Next prayer">
+  <div class="wrap">
+    <span class="strip__next">Next prayer: <strong data-next-label>—</strong> <span data-next-in></span></span>
+    <span class="strip__date"><span data-gregorian></span> · <span data-hijri></span></span>
+    <a href="prayer-times.html">Full timetable</a>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Masjid At-Taqwa — home"><img src="assets/img/logo-dark.png" alt="Masjid At-Taqwa" width="342" height="192"></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="prayer-times.html" aria-current="page">Prayer Times</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="expansion.html">Expansion</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Prayer times</span>
+    <h1>Prayer Times</h1>
+    <p class="lead">Adhan and iqamah times for Masjid At-Taqwa, from the masjid’s official timetable. All times are Ann Arbor time.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap split" style="align-items:start">
+    <div class="prayer" aria-labelledby="pt-title">
+      <div class="prayer__head">
+        <div>
+          <h2 id="pt-title" data-gregorian>Today</h2>
+          <p class="muted" data-hijri></p>
+        </div>
+        <div class="prayer__countdown">
+          <div class="label">Next · <span data-next-name>—</span></div>
+          <div class="value" data-next-in>—</div>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Prayer</th><th scope="col">Adhan</th><th scope="col">Iqamah</th></tr></thead>
+        <tbody data-prayer-table></tbody>
+      </table>
+      <div class="prayer__jumuah"><strong>Jumu’ah</strong><span data-jumuah></span></div>
+    </div>
+    <div class="stack">
+      <div class="countdown" data-ramadan>
+        <span class="eyebrow">Ramadan 1448</span>
+        <h3 data-ramadan-title>Countdown to Ramadan</h3>
+        <div data-ramadan-body></div>
+        <p data-ramadan-note></p>
+      </div>
+      <div class="note">Adhan is the call to prayer; iqamah is when the congregational prayer begins. Please arrive a few minutes before iqamah.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="month-nav">
+      <h2 data-month-title>This month</h2>
+      <button class="btn btn--outline btn--sm" type="button" data-month-prev aria-label="Previous month">← Previous</button>
+      <button class="btn btn--outline btn--sm" type="button" data-month-next aria-label="Next month">Next →</button>
+      <button class="btn btn--outline btn--sm" type="button" onclick="window.print()">Print</button>
+    </div>
+    <div class="timetable-wrap">
+      <table class="timetable" data-timetable>
+        <thead>
+          <tr>
+            <th rowspan="2" scope="col">Date</th><th rowspan="2" scope="col">Hijri</th>
+            <th colspan="2" scope="colgroup">Fajr</th><th rowspan="2" scope="col">Sunrise</th>
+            <th colspan="2" scope="colgroup">Dhuhr</th><th colspan="2" scope="colgroup">Asr</th>
+            <th colspan="2" scope="colgroup">Maghrib</th><th colspan="2" scope="colgroup">Isha</th>
+          </tr>
+          <tr>
+            <th scope="col">Adhan</th><th scope="col">Iqamah</th>
+            <th scope="col">Adhan</th><th scope="col">Iqamah</th>
+            <th scope="col">Adhan</th><th scope="col">Iqamah</th>
+            <th scope="col">Adhan</th><th scope="col">Iqamah</th>
+            <th scope="col">Adhan</th><th scope="col">Iqamah</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted small" style="margin-top:14px">Today is highlighted. Fridays are shown in green.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="assets/img/logo-light.png" alt="Masjid At-Taqwa" width="342" height="192" loading="lazy">
+        <p>A center of worship, education, and community for Muslims in Ann Arbor, Ypsilanti and surrounding areas.</p>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <ul>
+          <li>272 N Hewitt Rd<br>Ypsilanti, MI 48197</li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=272+N+Hewitt+Rd,+Ypsilanti,+MI+48197" target="_blank" rel="noopener">Get directions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="prayer-times.html">Prayer times</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="expansion.html">Expansion</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+17348372198">734-837-2198</a></li>
+          <li><a href="mailto:info@masjidattaqwa.org">info@masjidattaqwa.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Masjid At-Taqwa. A registered 501(c)(3) non-profit.</span>
+      <span>Prayer times from the masjid’s official timetable.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="actionbar" aria-label="Quick actions">
+  <a class="actionbar__next" href="prayer-times.html"><b data-next-label>—</b><span data-next-in></span></a>
+  <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+</div>
+
+<script src="data/prayer-times.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

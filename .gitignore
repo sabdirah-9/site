@@ -1,0 +1,16 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Netlify CLI local state
+.netlify/
+
+# macOS
+.DS_Store
+
+# original photos may contain GPS location data in their metadata
+photos-original/
+
+# mirror of the old WordPress site (reference only, not deployed)
+site/
