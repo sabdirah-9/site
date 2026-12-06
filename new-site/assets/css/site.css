@@ -370,25 +370,25 @@ p { margin: 0 0 1em; }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  /* dark mode built on the same softened royal blue (D1), not navy */
+  /* charcoal (neutral grey) background; blue bands use the same royal as light mode */
   --link: #a9bdea;
   --primary-container: #2c4677;
   --on-primary-container: #dbe4f7;
   --secondary-container: #3a2f18;
-  --surface: #131c30;
-  --surface-container-low: #18233a;
-  --surface-container: #213052;
-  --surface-dark: #1f3563;
-  --on-surface: #e8edf6;
-  --on-surface-variant: #a9b5cc;
-  --outline: #2f3f61;
+  --surface: #18191c;
+  --surface-container-low: #1e1f23;
+  --surface-container: #27292e;
+  --surface-dark: #294475;
+  --on-surface: #ececee;
+  --on-surface-variant: #a9acb4;
+  --outline: #34373d;
   --focus: #8fb0ff;
-  --card: #1a2640;
-  --row-alt: #1c2943;
-  --header-bg: rgba(19, 28, 48, .9);
+  --card: #212226;
+  --row-alt: #1d1e22;
+  --header-bg: rgba(24, 25, 28, .9);
 }
 [data-theme="dark"] .hero__badge::before { background: var(--link); }
-[data-theme="dark"] .section--dark { border-block: 1px solid var(--outline); }
+[data-theme="dark"] .section--dark { border-block: 0; }
 [data-theme="dark"] .cta-band, [data-theme="dark"] .countdown, [data-theme="dark"] .prayer__head { background: #36599b; }
 [data-theme="dark"] .card--tint { background: var(--surface-container); }
 
