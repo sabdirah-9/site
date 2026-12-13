@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&text=%EF%B7%BA%EF%B7%BB&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=182992d1">
 <script>
 if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("on-netlify");
 </script>
@@ -34,6 +34,14 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- announcement: text is set in assets/js/site.js (ANNOUNCEMENT); hidden when empty -->
+<div class="announce" data-announce role="region" aria-label="Announcement" hidden>
+  <div class="wrap">
+    <p class="announce__text" data-announce-text></p>
+    <button class="announce__close" type="button" data-announce-close aria-label="Dismiss announcement">&times;</button>
+  </div>
+</div>
 
 <div class="strip" role="region" aria-label="Next prayer">
   <div class="wrap">
@@ -76,7 +84,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
       <h2>Invest in a lasting legacy</h2>
       <p class="lead">Be part of this blessed project and earn the reward of Sadaqah Jariyah, by the permission of Allah.</p>
       <div class="progress" role="progressbar" aria-label="Raised toward the next goal" aria-valuemin="0" aria-valuemax="100"><span data-c-bar></span></div>
-      <div class="progress-meta"><span><b data-c-raised>$700,000</b> raised toward our next goal of <span data-c-goal>$850,000</span></span></div>
+      <div class="progress-meta"><span><b data-c-raised>$600,000</b> raised toward our next goal of <span data-c-goal>$850,000</span></span></div>
       <p class="small muted" style="margin-top:14px">Total property amount: <span data-c-total>$1,250,000</span></p>
       <div class="btn-row" style="margin-top:28px">
         <a class="btn btn--gold btn--lg" href="donate.html">Donate now</a>
@@ -84,9 +92,9 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><span class="num num--gold" data-c-raised>$700,000</span><span class="lbl">Raised — thank you</span></div>
+      <div class="stat"><span class="num num--gold" data-c-raised>$600,000</span><span class="lbl">Raised — thank you</span></div>
       <div class="stat"><span class="num" data-c-goal>$850,000</span><span class="lbl">Next goal</span></div>
-      <div class="stat"><span class="num" data-c-left>$150,000</span><span class="lbl">To reach the next goal</span></div>
+      <div class="stat"><span class="num" data-c-left>$250,000</span><span class="lbl">To reach the next goal</span></div>
       <div class="stat"><span class="num" data-c-total-short>$1.25M</span><span class="lbl">Total property amount</span></div>
     </div>
   </div>
@@ -109,8 +117,8 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Why now</span>
-      <h2>We have outgrown our space</h2>
-      <p class="lead">Every week, prayer rows overflow and families struggle to find space. We are no longer planning for growth — we are responding to it.</p>
+      <h2>Every part we finish is used right away</h2>
+      <p class="lead">Our community already prays here every day. The sooner the sisters’ area, the parking lot and the youth space are done, the sooner every family has room at the masjid.</p>
     </div>
     <div class="section-head" style="margin-bottom:28px">
       <h3>What your donation builds</h3>
@@ -122,7 +130,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM9 4h2v5l-1-.75L9 9zm9 16H6V4h1v9l3-2.25L13 13V4h5z"/></svg></div><h3>Classrooms, Qur’an &amp; Islamic education</h3></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg></div><h3>Community events</h3></div>
       <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16zM8.03 8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4z"/></svg></div><h3>Dawah &amp; outreach</h3></div>
-      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></div><h3>Future café, library &amp; play area</h3></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></div><h3>Future library &amp; play area</h3></div>
       <div class="card card--tint" style="background:var(--primary);color:#fff"><h3 style="color:#fff">A center for faith, education and community for generations to come.</h3></div>
     </div>
   </div>
@@ -130,7 +138,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 
 <section class="section">
   <div class="wrap split" style="align-items:start">
-    <div>
+    <div class="sticky-intro">
       <span class="eyebrow">The road ahead</span>
       <h2>Our roadmap</h2>
       <p class="lead">With your support, in sha’ Allah, we will finish building a masjid that serves our whole community.</p>
@@ -138,11 +146,11 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
     <ol class="timeline">
       <li class="is-done"><span class="when">Done</span><h3>Masjid purchased</h3><p class="muted mb-0">Alhamdulillah, the building is ours: a permanent home for our community.</p></li>
       <li class="is-done"><span class="when">Done</span><h3>Main prayer hall completed</h3><p class="muted mb-0">The blue prayer hall hosts the five daily prayers and Jumu’ah.</p></li>
-      <li class="is-done"><span class="when">Done</span><h3>$700,000 raised</h3><p class="muted mb-0">Alhamdulillah! Thank you to our generous donors.</p></li>
+      <li class="is-done"><span class="when">Done</span><h3><span data-c-raised>$600,000</span> raised</h3><p class="muted mb-0">Alhamdulillah! Thank you to our generous donors.</p></li>
       <li class="is-current"><span class="when">In progress</span><h3>Sisters’ prayer area</h3><p class="muted mb-0">Building out a dedicated prayer space for sisters.</p></li>
       <li class="is-current"><span class="when">In progress</span><h3>Parking lot improvements</h3><p class="muted mb-0">Improving the parking lot for worshippers and families.</p></li>
       <li class="is-current"><span class="when">In progress</span><h3>Kids &amp; youth area</h3><p class="muted mb-0">A space for our children and young people to learn and grow.</p></li>
-      <li><span class="when">Next goal</span><h3>Reach $850,000</h3><p class="muted mb-0">Our next fundraising milestone to keep construction moving.</p></li>
+      <li><span class="when">Next goal</span><h3>Reach <span data-c-goal>$850,000</span></h3><p class="muted mb-0">Our next fundraising milestone to keep construction moving.</p></li>
       <li><span class="when">Overall goal</span><h3>$1.25 million total property amount</h3><p class="muted mb-0">Continue construction and finish every part of the building.</p></li>
     </ol>
   </div>
@@ -206,7 +214,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
   <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
 </div>
 
-<script src="data/prayer-times.js" defer></script>
-<script src="assets/js/site.js" defer></script>
+<script src="data/prayer-times.js?v=2ed85bd3" defer></script>
+<script src="assets/js/site.js?v=bf180bfa" defer></script>
 </body>
 </html>

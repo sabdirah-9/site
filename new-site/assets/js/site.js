@@ -8,7 +8,7 @@
    * EDIT HERE — campaign figures (one place; every page reads these)
    * ------------------------------------------------------------------ */
   var CAMPAIGN = {
-    raised: 700000,               // raised so far
+    raised: 600000,               // raised so far
     goal: 850000,                 // next milestone
     total: 1250000,               // total property amount (overall goal)
     deadline: "",                 // optional "YYYY-MM-DD"; leave empty for no deadline
@@ -17,6 +17,16 @@
   /* Extra Jumu'ah times not (yet) in the Masjidal timetable, 24h "HH:MM".
    * Added to every Friday; skipped if Masjidal already lists the same time. */
   var JUMUAH_EXTRA = ["14:00"];
+
+  /* Announcement bar at the top of every page. Set text to "" to hide it.
+   * link / linkText: optional.  until: optional last day "YYYY-MM-DD"; it hides itself after that.
+   * Visitors can dismiss it; a new text shows again for everyone. */
+  var ANNOUNCEMENT = {
+    text: "Jumu’ah is held every Friday at 12:00, 1:00 and 2:00 PM.",
+    link: "prayer-times.html",
+    linkText: "See prayer times",
+    until: "",
+  };
 
   /* Hadith of the day — authentic narrations with references.
    * English wording is a common translation; have the imam review before launch. */
@@ -160,8 +170,12 @@
       var rows = Object.keys(DATA).filter(function (k) { return k.indexOf(cursor) === 0; }).sort();
       var hm = rows.map(function (k) { return DATA[k].hijri.month + " " + DATA[k].hijri.year; })
         .filter(function (v, i, a) { return a.indexOf(v) === i; });
+      var hy = hm.map(function (v) { return v.split(" ").pop(); });
+      var hText = hy.every(function (y) { return y === hy[0]; })
+        ? hm.map(function (v) { return v.replace(/ \d+$/, ""); }).join(" – ") + " " + hy[0] + " AH"
+        : hm.join(" – ");
       title.innerHTML = longDate(cursor + "-15", { month: "long", year: "numeric" }) +
-        ' <span class="muted" style="font-size:1rem;font-family:var(--font-body)">' + hm.join(" – ") + "</span>";
+        '<span class="month-hijri">' + hText + "</span>";
       $("tbody", table).innerHTML = rows.map(function (k) {
         var d = DATA[k], wd = new Date(k + "T12:00:00Z").getUTCDay();
         var cls = (k === today ? "is-today " : "") + (wd === 5 ? "is-friday" : "");
@@ -174,7 +188,57 @@
       }).join("") || '<tr><td colspan="13">No times available for this month yet.</td></tr>';
       var i = months.indexOf(cursor);
       prev.disabled = i <= 0; next.disabled = i === -1 || i >= months.length - 1;
+      drawPrint(rows, hm);
     }
+
+    // printable sheet (hidden on screen; see .print-sheet in site.css)
+    function drawPrint(rows, hm) {
+      var sheet = $("[data-print-sheet]");
+      if (!sheet) return;
+      var short = function (t) { return t ? fmt12(t).replace(/\s?[AP]M$/, "") : ""; };
+      var jum = [], last = {};
+      var body = rows.map(function (k, n) {
+        var d = DATA[k], wd = new Date(k + "T12:00:00Z").getUTCDay(), fri = wd === 5;
+        if (fri && !jum.length) {
+          jum = (d.jumuah || []).slice();
+          JUMUAH_EXTRA.forEach(function (t) { if (jum.indexOf(t) < 0) jum.push(t); });
+          jum.sort();
+        }
+        var cells = PRAYERS.map(function (p) {
+          var key = p[0], a = '<td' + (key === "sunrise" ? ' class="sr"' : "") + ">" + short(d.adhan[key]) + "</td>";
+          if (key === "sunrise") return a;
+          if (fri && key === "zuhr") return a + '<td class="iq jm">Jumu’ah</td>';
+          var iq = d.iqamah[key], chg = key !== "maghrib" && n > 0 && last[key] && last[key] !== iq;  // Maghrib follows sunset daily
+          last[key] = iq;
+          return a + '<td class="iq' + (chg ? " chg" : "") + '">' + short(iq) + "</td>";
+        }).join("");
+        return '<tr class="' + (fri ? "fri " : "") + (wd === 0 && n > 0 ? "wk" : "") + '"><td class="d">' + Number(k.slice(8)) +
+          '</td><td class="wd">' + longDate(k, { weekday: "short" }) + '</td><td class="hj' + (d.hijri.day === 1 ? " m1" : "") + '">' +
+          d.hijri.day + "</td>" + cells + "</tr>";
+      }).join("");
+      var month = longDate(cursor + "-15", { month: "long", year: "numeric" });
+      sheet.innerHTML =
+        '<div class="ps">' +
+        '<div class="ps-head"><img src="assets/img/logo-light.png" alt="">' +
+        '<div class="ps-title"><b>' + month + "</b><span>" + hm.join(" – ") + " AH</span></div>" +
+        '<div class="ps-side"><b>Prayer Timetable</b>Masjid At-Taqwa<br>Ypsilanti, Michigan</div></div>' +
+        '<div class="ps-rule"></div>' +
+        '<table class="ps-table"><thead><tr><th colspan="2">Date</th><th rowspan="2">Hijri</th>' +
+        '<th colspan="2">Fajr</th><th rowspan="2">Sunrise</th><th colspan="2">Dhuhr</th><th colspan="2">Asr</th>' +
+        '<th colspan="2">Maghrib</th><th colspan="2">Isha</th></tr><tr><th>' + month.split(" ")[0].slice(0, 3) + "</th><th>Day</th>" +
+        "<th>Adhan</th><th>Iqamah</th><th>Adhan</th><th>Iqamah</th><th>Adhan</th><th>Iqamah</th><th>Adhan</th><th>Iqamah</th><th>Adhan</th><th>Iqamah</th></tr></thead>" +
+        "<tbody>" + body + "</tbody></table>" +
+        '<div class="ps-foot">' +
+        '<div class="ps-box"><h4>Jumu’ah every Friday</h4><div class="ps-jm">' +
+        (jum.length ? jum.map(function (t, i) { return "<span>" + ["1st", "2nd", "3rd", "4th"][i] + " · " + fmt12(t) + "</span>"; }).join("") : "<span>See announcements</span>") +
+        "</div></div>" +
+        '<div class="ps-box ps-give"><div><h4>Help build our masjid</h4><b>Every gift builds something.</b>Scan to donate or visit masjidattaqwa.org</div>' +
+        '<img src="assets/img/qr-donate.svg" alt=""></div>' +
+        "</div>" +
+        '<div class="ps-strip"><b>Masjid At-Taqwa</b> · 272 N Hewitt Rd, Ypsilanti, MI 48197 · 734-837-2198 · masjidattaqwa.org</div>' +
+        "</div>";
+    }
+    window.addEventListener("beforeprint", draw);
     prev.addEventListener("click", function () { var i = months.indexOf(cursor); if (i > 0) { cursor = months[i - 1]; draw(); } });
     next.addEventListener("click", function () { var i = months.indexOf(cursor); if (i < months.length - 1) { cursor = months[i + 1]; draw(); } });
     draw();
@@ -311,11 +375,49 @@
     }
   }
 
+  /* ---------- donation form ----------
+   * The SifrCRM form only loads inside pages on https://masjidattaqwa.org (its
+   * frame-ancestors rule). Anywhere else (previews, www.) show links instead of a blank box. */
+  function initAnnouncement() {
+    var bar = $("[data-announce]"), a = ANNOUNCEMENT;
+    if (!bar || !a.text || (a.until && iso(nowLocal()) > a.until)) return;
+    try { if (localStorage.getItem("announce-dismissed") === a.text) return; } catch (e) {}
+    var p = $("[data-announce-text]", bar);
+    p.textContent = a.text;
+    if (a.link) {
+      var l = document.createElement("a");
+      l.href = a.link; l.textContent = a.linkText || "Learn more";
+      p.appendChild(document.createTextNode(" ")); p.appendChild(l);
+    }
+    bar.hidden = false;
+    $("[data-announce-close]", bar).addEventListener("click", function () {
+      bar.hidden = true;
+      try { localStorage.setItem("announce-dismissed", a.text); } catch (e) {}
+    });
+  }
+
+  function initGiveEmbed() {
+    var box = $("#give");
+    if (!box || location.hostname === "masjidattaqwa.org") return;
+    var lg = $("[data-give-note] a");
+    box.classList.add("embed--fallback");
+    box.innerHTML =
+      "<h3>Give online</h3>" +
+      "<p>The secure card form appears on masjidattaqwa.org. You can also give through LaunchGood.</p>" +
+      '<div class="btn-row"><a class="btn btn--gold" href="https://masjidattaqwa.org/donate/">Open the donation form</a>' +
+      (lg ? '<a class="btn btn--outline" href="' + lg.href + '" target="_blank" rel="noopener">Give via LaunchGood</a>' : "") +
+      "</div>";
+    var note = $("[data-give-note]");
+    if (note) note.hidden = true;
+  }
+
+  initAnnouncement();
   initUI();
   renderToday();
   initTimetable();
   initHadith();
   initRamadan();
   initCampaign();
+  initGiveEmbed();
   setInterval(renderToday, 30000);
 })();

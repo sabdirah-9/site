@@ -89,6 +89,12 @@ def icon(m):
 
 def main():
     layout = open(os.path.join(SRC, "_layout.html")).read()
+    # add ?v=<content hash> to CSS/JS so browsers fetch the new file after every change
+    import hashlib
+    for rel in ("assets/css/site.css", "assets/js/site.js", "data/prayer-times.js"):
+        with open(os.path.join(OUT, rel), "rb") as f:
+            v = hashlib.md5(f.read()).hexdigest()[:8]
+        layout = layout.replace('"%s"' % rel, '"%s?v=%s"' % (rel, v))
     pages = sorted(f for f in os.listdir(os.path.join(SRC, "pages")) if f.endswith(".html"))
     for fname in pages:
         slug = fname[:-5]

@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&text=%EF%B7%BA%EF%B7%BB&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=182992d1">
 <script>
 if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("on-netlify");
 </script>
@@ -34,6 +34,14 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- announcement: text is set in assets/js/site.js (ANNOUNCEMENT); hidden when empty -->
+<div class="announce" data-announce role="region" aria-label="Announcement" hidden>
+  <div class="wrap">
+    <p class="announce__text" data-announce-text></p>
+    <button class="announce__close" type="button" data-announce-close aria-label="Dismiss announcement">&times;</button>
+  </div>
+</div>
 
 <div class="strip" role="region" aria-label="Next prayer">
   <div class="wrap">
@@ -69,10 +77,10 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
       <h1>Build a Masjid. Build Your Legacy.</h1>
       <p class="lead">Every dollar you give contributes to something greater: a child learning the Qur’an, a family finding community, a place where faith is strengthened.</p>
       <div class="progress" role="progressbar" aria-label="Raised toward the next goal" aria-valuemin="0" aria-valuemax="100" style="margin-top:32px"><span data-c-bar></span></div>
-      <div class="progress-meta"><span><b data-c-raised>$700,000</b> raised of our next goal, <span data-c-goal>$850,000</span></span><span data-c-days></span></div>
+      <div class="progress-meta"><span><b data-c-raised>$600,000</b> raised of our next goal, <span data-c-goal>$850,000</span></span><span data-c-days></span></div>
     </div>
     <div>
-      <p class="small"><a href="https://www.launchgood.com/v4/campaign/a_new_home_for_masjid_attaqwa__build_the_future_today" target="_blank" rel="noopener">Give via LaunchGood</a> if the SifrCRM form is unavailable.</p>
+      <p class="small" data-give-note>Having trouble with the form? <a href="https://www.launchgood.com/v4/campaign/a_new_home_for_masjid_attaqwa__build_the_future_today" target="_blank" rel="noopener">Give via LaunchGood</a> instead.</p>
       <div class="embed" id="give">
         <iframe src="https://app.sifrcrm.com/embed/donate/fundraiser/together-new-era-new-home-193?primary_color=36599B&amp;max_width=470&amp;height=640&amp;include_image=0&amp;embed_token=eyJtYXNqaWRfaWQiOjQzLCJlbWJlZF9zaXRlX2lkIjoyN30%3D--f794a8e28ed9363b47118cbb3d3278a1abe562190440aa93805657348477bbf6" title="Secure donation form" style="height:640px;max-width:470px;margin:0 auto" loading="lazy" allow="payment"></iframe>
       </div>
@@ -132,8 +140,8 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></div>
         <h3>Check by mail</h3>
         <p class="muted mb-0">Make checks payable to <strong>Masjid At Taqwa</strong> and mail to:</p>
-        <p class="value">2680 Golfside Rd<br>Ann Arbor, MI 48108</p>
-        <button class="btn btn--outline btn--sm" type="button" data-copy="Masjid At Taqwa, 2680 Golfside Rd, Ann Arbor, MI 48108" data-copy-msg="Address copied">Copy address</button>
+        <p class="value">272 N Hewitt Rd<br>Ypsilanti, MI 48197</p>
+        <button class="btn btn--outline btn--sm" type="button" data-copy="Masjid At Taqwa, 272 N Hewitt Rd, Ypsilanti, MI 48197" data-copy-msg="Address copied">Copy address</button>
       </div>
       <div class="card give">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h5v2H8z"/></svg></div>
@@ -209,7 +217,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
   <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
 </div>
 
-<script src="data/prayer-times.js" defer></script>
-<script src="assets/js/site.js" defer></script>
+<script src="data/prayer-times.js?v=2ed85bd3" defer></script>
+<script src="assets/js/site.js?v=bf180bfa" defer></script>
 </body>
 </html>

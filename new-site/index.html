@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&text=%EF%B7%BA%EF%B7%BB&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=182992d1">
 <script>
 if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("on-netlify");
 </script>
@@ -34,6 +34,14 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- announcement: text is set in assets/js/site.js (ANNOUNCEMENT); hidden when empty -->
+<div class="announce" data-announce role="region" aria-label="Announcement" hidden>
+  <div class="wrap">
+    <p class="announce__text" data-announce-text></p>
+    <button class="announce__close" type="button" data-announce-close aria-label="Dismiss announcement">&times;</button>
+  </div>
+</div>
 
 <div class="strip" role="region" aria-label="Next prayer">
   <div class="wrap">
@@ -122,16 +130,16 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
       <h2>Help us finish our permanent home</h2>
       <p class="lead">By the grace of Allah (SWT) the masjid is ours and the main prayer hall is complete. Now we are building the sisters’ prayer area, improving the parking lot and creating a kids &amp; youth area. Help us continue, and earn the reward of Sadaqah Jariyah, by the permission of Allah.</p>
       <div class="progress" role="progressbar" aria-label="Raised toward the next goal" aria-valuemin="0" aria-valuemax="100"><span data-c-bar></span></div>
-      <div class="progress-meta"><span><b data-c-raised>$700,000</b> raised of our next goal, <span data-c-goal>$850,000</span></span><span data-c-days></span></div>
+      <div class="progress-meta"><span><b data-c-raised>$600,000</b> raised of our next goal, <span data-c-goal>$850,000</span></span><span data-c-days></span></div>
       <div class="btn-row" style="margin-top:32px">
         <a class="btn btn--gold btn--lg" href="donate.html">Donate now</a>
         <a class="btn btn--outline btn--lg" href="expansion.html">About the expansion</a>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><span class="num num--gold" data-c-raised>$700,000</span><span class="lbl">Raised</span></div>
+      <div class="stat"><span class="num num--gold" data-c-raised>$600,000</span><span class="lbl">Raised</span></div>
       <div class="stat"><span class="num" data-c-goal>$850,000</span><span class="lbl">Next goal</span></div>
-      <div class="stat"><span class="num" data-c-left>$150,000</span><span class="lbl">To the next goal</span></div>
+      <div class="stat"><span class="num" data-c-left>$250,000</span><span class="lbl">To the next goal</span></div>
       <div class="stat"><span class="num" data-c-total-short>$1.25M</span><span class="lbl">Total property amount</span></div>
     </div>
   </div>
@@ -269,7 +277,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
   <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
 </div>
 
-<script src="data/prayer-times.js" defer></script>
-<script src="assets/js/site.js" defer></script>
+<script src="data/prayer-times.js?v=2ed85bd3" defer></script>
+<script src="assets/js/site.js?v=bf180bfa" defer></script>
 </body>
 </html>

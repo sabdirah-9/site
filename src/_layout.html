@@ -35,6 +35,14 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- announcement: text is set in assets/js/site.js (ANNOUNCEMENT); hidden when empty -->
+<div class="announce" data-announce role="region" aria-label="Announcement" hidden>
+  <div class="wrap">
+    <p class="announce__text" data-announce-text></p>
+    <button class="announce__close" type="button" data-announce-close aria-label="Dismiss announcement">&times;</button>
+  </div>
+</div>
+
 <div class="strip" role="region" aria-label="Next prayer">
   <div class="wrap">
     <span class="strip__next">Next prayer: <strong data-next-label>—</strong> <span data-next-in></span></span>
