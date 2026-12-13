@@ -1,4 +1,12 @@
-<!doctype html>
+<?php
+/**
+ * Page template for the pages this plugin builds: the new header, the page's Elementor
+ * sections, the new footer. It does not call the theme's header and footer, so the old
+ * theme-builder header and footer stay off these pages.
+ */
+
+defined('ABSPATH') || exit;
+?><!DOCTYPE html>
 <html <?php language_attributes(); ?> data-theme="dark">
 <head>
 <meta charset="<?php bloginfo('charset'); ?>">
@@ -8,14 +16,14 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <?php
-$header = file_get_contents(__DIR__ . '/header.html');
-$path = is_front_page() ? '/' : '/' . get_post_field('post_name', get_queried_object_id()) . '/';
-echo preg_replace('~(<nav\b[^>]*>.*?<a href="' . preg_quote($path, '~') . '")~s', '$1 aria-current="page"', $header, 1);
+ob_start();
+echo '<a class="skip" href="#main">Skip to content</a>' . "\n";
+echo attaqwa_header_html();
+echo "\n<main id=\"main\">\n" . attaqwa_page_content() . "\n</main>\n";
+echo attaqwa_part('footer');
+// forms go into their slots before wp_footer(), so their scripts are printed with the rest
+echo attaqwa_point_links_at_drafts(attaqwa_fill_slots(ob_get_clean())); // phpcs:ignore -- markup built by this plugin
 ?>
-<main id="main">
-<?php while (have_posts()) { the_post(); the_content(); } ?>
-</main>
-<?php readfile(__DIR__ . '/footer.html'); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

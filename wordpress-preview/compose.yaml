@@ -29,7 +29,7 @@ services:
     volumes:
       - wordpress:/var/www/html
       - .:/preview:ro
-      - ../new-site:/static-site:ro
+      - ../dist:/dist:ro
 
 volumes:
   database:

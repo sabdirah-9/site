@@ -1,0 +1,107 @@
+/* Masjid At-Taqwa: WordPress-only additions, loaded after site.css on the new pages.
+   The forms are Elementor Pro form widgets; the rules below make them look like the
+   static site's .form/.field and .signup-form. They are scoped to the slot ids, which
+   outrank Elementor's own per-widget styles. */
+
+/* ---------- WordPress basics ---------- */
+.screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* signed-in editors see the admin bar: keep the sticky header below it */
+.admin-bar .header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .header { top: 46px; } }
+@media (max-width: 600px) { .admin-bar .header { top: 0; } }
+
+/* ---------- pages changed in Elementor (rendered by Elementor, not straight from the sections) ---------- */
+.attaqwa-site .elementor .attaqwa-section {
+  display: block; width: 100%; max-width: none; min-height: 0; margin: 0; padding: 0; gap: 0;
+  --padding-top: 0; --padding-right: 0; --padding-bottom: 0; --padding-left: 0;
+}
+.attaqwa-site .attaqwa-section > .elementor-widget { width: 100%; max-width: 100%; margin: 0; }
+.attaqwa-site .attaqwa-section .elementor-widget-container { margin: 0; padding: 0; }
+.attaqwa-site .elementor .attaqwa-section a:not([class]) { text-decoration: underline; }
+
+/* ---------- form slots ---------- */
+.attaqwa-slot .elementor-form { margin: 0; }
+/* the hidden spam trap: Elementor leaves its row only the class elementor-field-type-text,
+   and the empty row must not take space */
+.attaqwa-slot .elementor-form-fields-wrapper > .elementor-field-type-text:not(.elementor-field-group) { display: none !important; }
+.attaqwa-slot .elementor-widget-form { margin: 0; }
+.attaqwa-slot .e-con, .attaqwa-slot .attaqwa-form-box { padding: 0; margin: 0; gap: 0; --padding-top: 0; --padding-right: 0; --padding-bottom: 0; --padding-left: 0; }
+.attaqwa-slot .elementor-field-group .elementor-field-textual,
+.attaqwa-slot .elementor-button { font-family: var(--font-body); }
+
+/* ---------- Contact form (in place of .form) ---------- */
+#attaqwa-slot-contact .elementor-form-fields-wrapper { display: grid; gap: 16px; margin: 0; }
+#attaqwa-slot-contact .elementor-field-group { width: 100%; max-width: none; margin: 0; padding: 0; }
+#attaqwa-slot-contact .elementor-field-group > .elementor-field-label {
+  display: block; margin: 0 0 6px; padding: 0; color: var(--on-surface);
+  font: 600 .95rem/1.65 var(--font-body); letter-spacing: 0; text-transform: none;
+}
+#attaqwa-slot-contact .elementor-field-group .elementor-field-textual {
+  width: 100%; min-height: 52px; margin: 0; padding: 14px 16px;
+  font: 400 1.0625rem/1.65 var(--font-body); color: var(--on-surface);
+  background: var(--card); border: 1.5px solid var(--outline); border-radius: var(--r-m); box-shadow: none;
+}
+#attaqwa-slot-contact .elementor-field-group textarea.elementor-field-textual { min-height: 140px; resize: vertical; }
+#attaqwa-slot-contact .elementor-field-group .elementor-field-textual:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(54, 89, 155, .18);
+}
+/* the static form's textarea is inline-block, which leaves 8px under it; Elementor's is a flex item */
+#attaqwa-slot-contact .elementor-field-type-submit { margin-top: 8px; }
+#attaqwa-slot-contact .elementor-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+  min-height: 56px; padding: 0 32px; border: 1.5px solid transparent; border-radius: var(--r-full);
+  background: var(--primary); color: var(--on-primary);
+  font: 600 1.0625rem/1.2 var(--font-body); letter-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-radius var(--dur) var(--ease);
+}
+#attaqwa-slot-contact .elementor-button:hover, #attaqwa-slot-contact .elementor-button:focus { background: #2e4c84; color: var(--on-primary); }
+#attaqwa-slot-contact .elementor-button:active { border-radius: var(--r-m); }
+
+/* ---------- footer sign-up (in place of .signup-form) ---------- */
+#attaqwa-slot-signup { flex: 1 1 340px; max-width: 480px; }
+#attaqwa-slot-signup .elementor-form-fields-wrapper { display: flex; flex-wrap: nowrap; gap: 10px; margin: 0; }
+#attaqwa-slot-signup .elementor-field-group { width: auto; max-width: none; flex: 1 1 auto; margin: 0; padding: 0; }
+#attaqwa-slot-signup .elementor-field-type-submit { flex: 0 0 auto; }
+#attaqwa-slot-signup .elementor-field-group .elementor-field-textual {
+  width: 100%; min-width: 0; min-height: 48px; margin: 0; padding: 0 18px;
+  font: 400 .95rem/1.65 var(--font-body); color: #fff;
+  background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .28); border-radius: var(--r-full); box-shadow: none;
+}
+#attaqwa-slot-signup .elementor-field-textual::placeholder { color: #b8c5d6; opacity: 1; }
+#attaqwa-slot-signup .elementor-field-group .elementor-field-textual:focus {
+  outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(199, 155, 69, .25);
+}
+#attaqwa-slot-signup .elementor-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: auto;
+  min-height: 48px; padding: 0 26px; border: 1.5px solid transparent; border-radius: var(--r-full);
+  background: var(--secondary); color: var(--on-secondary);
+  font: 600 1rem/1.2 var(--font-body); letter-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-radius var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+#attaqwa-slot-signup .elementor-button:hover, #attaqwa-slot-signup .elementor-button:focus {
+  background: #d6ab55; color: var(--on-secondary); box-shadow: 0 6px 18px -6px rgba(150, 110, 30, .55);
+}
+#attaqwa-slot-signup .elementor-button:active { border-radius: var(--r-m); }
+@media (max-width: 520px) {
+  #attaqwa-slot-signup .elementor-form-fields-wrapper { flex-direction: column; }
+  #attaqwa-slot-signup .elementor-button { width: 100%; }
+}
+/* phones: 16px text in inputs, or iOS Safari zooms the page when one is tapped (as site.css) */
+@media (max-width: 760px) {
+  #attaqwa-slot-contact .elementor-field-group .elementor-field-textual,
+  #attaqwa-slot-signup .elementor-field-group .elementor-field-textual { font-size: 16px; }
+}
+
+/* ---------- messages after sending ---------- */
+.attaqwa-slot .elementor-message {
+  margin: 14px 0 0; padding: 12px 16px; border-radius: var(--r-m);
+  font: 500 .975rem/1.5 var(--font-body); color: var(--on-surface); background: var(--surface-container);
+}
+.attaqwa-slot .elementor-message::before { display: none; }
+.attaqwa-slot .elementor-message.elementor-message-success { color: #cdebd3; background: rgba(76, 160, 96, .16); }
+.attaqwa-slot .elementor-message.elementor-message-danger { color: #ffd2cc; background: rgba(220, 80, 64, .16); }
+.attaqwa-slot .elementor-message.elementor-help-inline { margin: 6px 0 0; padding: 0; background: none; font-size: .875rem; }
+.attaqwa-slot .elementor-error .elementor-field-textual { border-color: #e2786b; }
+#attaqwa-slot-signup .elementor-message { flex-basis: 100%; }
+/* reCAPTCHA v3 badge shown inline under the Contact form, never over the phone action bar */
+#attaqwa-slot-contact .elementor-field-type-recaptcha_v3 { margin: 0; }

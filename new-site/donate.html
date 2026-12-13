@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&text=%EF%B7%BA%EF%B7%BB&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=182992d1">
+<link rel="stylesheet" href="assets/css/site.css?v=be53cfba">
 <script>
 if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("on-netlify");
 </script>
@@ -64,7 +64,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+    <a class="btn btn--gold btn--sm" href="donate.html#give">Donate</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
   </div>
 </header>
@@ -83,6 +83,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
       <p class="small" data-give-note>Having trouble with the form? <a href="https://www.launchgood.com/v4/campaign/a_new_home_for_masjid_attaqwa__build_the_future_today" target="_blank" rel="noopener">Give via LaunchGood</a> instead.</p>
       <div class="embed" id="give">
         <iframe src="https://app.sifrcrm.com/embed/donate/fundraiser/together-new-era-new-home-193?primary_color=36599B&amp;max_width=470&amp;height=640&amp;include_image=0&amp;embed_token=eyJtYXNqaWRfaWQiOjQzLCJlbWJlZF9zaXRlX2lkIjoyN30%3D--f794a8e28ed9363b47118cbb3d3278a1abe562190440aa93805657348477bbf6" title="Secure donation form" style="height:640px;max-width:470px;margin:0 auto" loading="lazy" allow="payment"></iframe>
+        <script src="https://app.sifrcrm.com/embed/v1.js" async></script>
       </div>
     </div>
   </div>
@@ -133,8 +134,11 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></div>
         <h3>Zelle</h3>
         <p class="muted mb-0">Send directly from your bank app — no fees.</p>
-        <p class="value">masjidattaqwaaa@gmail.com</p>
-        <button class="btn btn--outline btn--sm" type="button" data-copy="masjidattaqwaaa@gmail.com" data-copy-msg="Zelle email copied">Copy Zelle email</button>
+        <p class="value">masjidattaqwaaa@gmail.com<br>734-837-2198</p>
+        <div class="btn-row">
+          <button class="btn btn--outline btn--sm" type="button" data-copy="masjidattaqwaaa@gmail.com" data-copy-msg="Zelle email copied">Copy email</button>
+          <button class="btn btn--outline btn--sm" type="button" data-copy="734-837-2198" data-copy-msg="Zelle phone number copied">Copy phone</button>
+        </div>
       </div>
       <div class="card give">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></div>
@@ -146,8 +150,11 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
       <div class="card give">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h5v2H8z"/></svg></div>
         <h3>Pledge</h3>
-        <p class="muted">Pledge today and pay over time.</p>
-        <a class="btn btn--outline btn--sm" href="mailto:info@masjidattaqwa.org?subject=Pledge%20for%20Masjid%20At-Taqwa">Make a pledge</a>
+        <p class="muted">Pledge today and pay over time: choose a payment plan in the form above, or email us to arrange your pledge.</p>
+        <div class="btn-row">
+          <a class="btn btn--outline btn--sm" href="#give">Set up a payment plan</a>
+          <a class="btn btn--outline btn--sm" href="mailto:info@masjidattaqwa.org?subject=Pledge%20for%20Masjid%20At-Taqwa">Email a pledge</a>
+        </div>
       </div>
       <div class="card give">
         <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zm-6 0h-4V5h4z"/></svg></div>
@@ -205,6 +212,18 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
         </ul>
       </div>
     </div>
+    <!-- signup: on WordPress the plugin puts the masjid's Elementor sign-up form in place of this form -->
+    <div class="footer__signup" id="stay-connected">
+      <div>
+        <h3>Stay connected</h3>
+        <p>Masjid news, programs and announcements by email.</p>
+      </div>
+      <form class="signup-form" data-signup-preview>
+        <label class="visually-hidden" for="signup-email">Email address</label>
+        <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn btn--gold" type="submit">Join</button>
+      </form>
+    </div>
     <div class="footer__bottom">
       <span>© <span data-year>2026</span> Masjid At-Taqwa. A registered 501(c)(3) non-profit.</span>
       <span>Prayer times from the masjid’s official timetable.</span>
@@ -214,10 +233,10 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 
 <div class="actionbar" aria-label="Quick actions">
   <a class="actionbar__next" href="prayer-times.html"><b data-next-label>—</b><span data-next-in></span></a>
-  <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+  <a class="btn btn--gold btn--sm" href="donate.html#give">Donate</a>
 </div>
 
-<script src="data/prayer-times.js?v=2ed85bd3" defer></script>
-<script src="assets/js/site.js?v=bf180bfa" defer></script>
+<script src="data/prayer-times.js?v=f440ef7c" defer></script>
+<script src="assets/js/site.js?v=6ce5f88d" defer></script>
 </body>
 </html>

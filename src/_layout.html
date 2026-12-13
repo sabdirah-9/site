@@ -59,7 +59,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 {{nav}}
       </ul>
     </nav>
-    <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+    <a class="btn btn--gold btn--sm" href="donate.html#give">Donate</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
   </div>
 </header>
@@ -101,6 +101,18 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
         </ul>
       </div>
     </div>
+    <!-- signup: on WordPress the plugin puts the masjid's Elementor sign-up form in place of this form -->
+    <div class="footer__signup" id="stay-connected">
+      <div>
+        <h3>Stay connected</h3>
+        <p>Masjid news, programs and announcements by email.</p>
+      </div>
+      <form class="signup-form" data-signup-preview>
+        <label class="visually-hidden" for="signup-email">Email address</label>
+        <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn btn--gold" type="submit">Join</button>
+      </form>
+    </div>
     <div class="footer__bottom">
       <span>© <span data-year>2026</span> Masjid At-Taqwa. A registered 501(c)(3) non-profit.</span>
       <span>Prayer times from the masjid’s official timetable.</span>
@@ -110,7 +122,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 
 <div class="actionbar" aria-label="Quick actions">
   <a class="actionbar__next" href="prayer-times.html"><b data-next-label>—</b><span data-next-in></span></a>
-  <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+  <a class="btn btn--gold btn--sm" href="donate.html#give">Donate</a>
 </div>
 
 <script src="data/prayer-times.js" defer></script>

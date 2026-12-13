@@ -28,6 +28,22 @@
     until: "",
   };
 
+  /* Card donations: the SifrCRM form only loads on this host. Elsewhere the page shows
+   * a box with links instead (see initGiveEmbed). LaunchGood is the backup way to give online. */
+  var GIVE_HOST = "masjidattaqwa.org";
+  var LAUNCHGOOD = "https://www.launchgood.com/v4/campaign/a_new_home_for_masjid_attaqwa__build_the_future_today";
+  var ASSETS = "assets/";  // folder with img/ (the WordPress plugin passes its own address)
+
+  /* On WordPress the plugin sets window.ATTAQWA_SETTINGS from Settings → Masjid At-Taqwa;
+   * anything it sets replaces the defaults above. */
+  var S = window.ATTAQWA_SETTINGS || {};
+  if (S.campaign) Object.keys(CAMPAIGN).forEach(function (k) { if (S.campaign[k] != null) CAMPAIGN[k] = S.campaign[k]; });
+  if (S.announcement) Object.keys(ANNOUNCEMENT).forEach(function (k) { if (S.announcement[k] != null) ANNOUNCEMENT[k] = S.announcement[k]; });
+  if (S.jumuahExtra) JUMUAH_EXTRA = S.jumuahExtra;
+  if (S.giveHost) GIVE_HOST = S.giveHost;
+  if (S.launchgood) LAUNCHGOOD = S.launchgood;
+  if (S.assets) ASSETS = S.assets;
+
   /* Hadith of the day — authentic narrations with references.
    * English wording is a common translation; have the imam review before launch. */
   var HADITH = [
@@ -219,7 +235,7 @@
       var month = longDate(cursor + "-15", { month: "long", year: "numeric" });
       sheet.innerHTML =
         '<div class="ps">' +
-        '<div class="ps-head"><img src="assets/img/logo-light.png" alt="">' +
+        '<div class="ps-head"><img src="' + ASSETS + 'img/logo-light.png" alt="">' +
         '<div class="ps-title"><b>' + month + "</b><span>" + hm.join(" – ") + " AH</span></div>" +
         '<div class="ps-side"><b>Prayer Timetable</b>Masjid At-Taqwa<br>Ypsilanti, Michigan</div></div>' +
         '<div class="ps-rule"></div>' +
@@ -233,7 +249,7 @@
         (jum.length ? jum.map(function (t, i) { return "<span>" + ["1st", "2nd", "3rd", "4th"][i] + " · " + fmt12(t) + "</span>"; }).join("") : "<span>See announcements</span>") +
         "</div></div>" +
         '<div class="ps-box ps-give"><div><h4>Help build our masjid</h4><b>Every gift builds something.</b>Scan to donate or visit masjidattaqwa.org</div>' +
-        '<img src="assets/img/qr-donate.svg" alt=""></div>' +
+        '<img src="' + ASSETS + 'img/qr-donate.svg" alt=""></div>' +
         "</div>" +
         '<div class="ps-strip"><b>Masjid At-Taqwa</b> · 272 N Hewitt Rd, Ypsilanti, MI 48197 · 734-837-2198 · masjidattaqwa.org</div>' +
         "</div>";
@@ -398,17 +414,25 @@
 
   function initGiveEmbed() {
     var box = $("#give");
-    if (!box || location.hostname === "masjidattaqwa.org") return;
-    var lg = $("[data-give-note] a");
+    if (!box || location.hostname === GIVE_HOST) return;
     box.classList.add("embed--fallback");
     box.innerHTML =
       "<h3>Give online</h3>" +
       "<p>The secure card form appears on masjidattaqwa.org. You can also give through LaunchGood.</p>" +
-      '<div class="btn-row"><a class="btn btn--gold" href="https://masjidattaqwa.org/donate/">Open the donation form</a>' +
-      (lg ? '<a class="btn btn--outline" href="' + lg.href + '" target="_blank" rel="noopener">Give via LaunchGood</a>' : "") +
+      '<div class="btn-row"><a class="btn btn--gold" href="https://masjidattaqwa.org/donate/#give">Open the donation form</a>' +
+      '<a class="btn btn--outline" href="' + LAUNCHGOOD + '" target="_blank" rel="noopener">Give via LaunchGood</a>' +
       "</div>";
-    var note = $("[data-give-note]");
-    if (note) note.hidden = true;
+    $$("[data-give-note]").forEach(function (note) { note.hidden = true; });
+  }
+
+  /* The static preview has no sign-up service; on WordPress the plugin replaces this form. */
+  function initSignupPreview() {
+    $$("[data-signup-preview]").forEach(function (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        toast("Sign-ups open when the new site is live.");
+      });
+    });
   }
 
   initAnnouncement();
@@ -419,5 +443,6 @@
   initRamadan();
   initCampaign();
   initGiveEmbed();
+  initSignupPreview();
   setInterval(renderToday, 30000);
 })();

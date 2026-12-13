@@ -5,7 +5,7 @@ The Masjidal API does not allow browser (CORS) requests from other sites, so
 the website reads this static file instead. Re-run it whenever the masjid
 changes iqamah times, or on a schedule (e.g. weekly cron / GitHub Action):
 
-    python3 tools/update_prayer_times.py            # today + 400 days
+    python3 tools/update_prayer_times.py            # from the 1st of this month, 400 days
     python3 tools/update_prayer_times.py --days 60
 """
 import argparse
@@ -39,7 +39,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=400)
     days = ap.parse_args().days
-    start = dt.date.today()
+    # from the 1st of this month, so the monthly timetable and the printed sheet are complete
+    start = dt.date.today().replace(day=1)
     out = {}
     # fetch in 60-day chunks
     for off in range(0, days, 60):

@@ -17,3 +17,11 @@ site/
 
 # social post render scratch files
 social/_html/
+
+# live WordPress snapshots (rollback data; contain form email addresses) - local only
+wordpress-preview/snapshots/
+
+# WordPress plugin package built by tools/make_wordpress.py
+dist/
+# Python bytecode (tools/make_wordpress.py imports tools/build.py)
+__pycache__/

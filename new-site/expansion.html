@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&text=%EF%B7%BA%EF%B7%BB&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=182992d1">
+<link rel="stylesheet" href="assets/css/site.css?v=be53cfba">
 <script>
 if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("on-netlify");
 </script>
@@ -64,7 +64,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+    <a class="btn btn--gold btn--sm" href="donate.html#give">Donate</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
   </div>
 </header>
@@ -202,6 +202,18 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
         </ul>
       </div>
     </div>
+    <!-- signup: on WordPress the plugin puts the masjid's Elementor sign-up form in place of this form -->
+    <div class="footer__signup" id="stay-connected">
+      <div>
+        <h3>Stay connected</h3>
+        <p>Masjid news, programs and announcements by email.</p>
+      </div>
+      <form class="signup-form" data-signup-preview>
+        <label class="visually-hidden" for="signup-email">Email address</label>
+        <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn btn--gold" type="submit">Join</button>
+      </form>
+    </div>
     <div class="footer__bottom">
       <span>© <span data-year>2026</span> Masjid At-Taqwa. A registered 501(c)(3) non-profit.</span>
       <span>Prayer times from the masjid’s official timetable.</span>
@@ -211,10 +223,10 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 
 <div class="actionbar" aria-label="Quick actions">
   <a class="actionbar__next" href="prayer-times.html"><b data-next-label>—</b><span data-next-in></span></a>
-  <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+  <a class="btn btn--gold btn--sm" href="donate.html#give">Donate</a>
 </div>
 
-<script src="data/prayer-times.js?v=2ed85bd3" defer></script>
-<script src="assets/js/site.js?v=bf180bfa" defer></script>
+<script src="data/prayer-times.js?v=f440ef7c" defer></script>
+<script src="assets/js/site.js?v=6ce5f88d" defer></script>
 </body>
 </html>

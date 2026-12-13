@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&text=%EF%B7%BA%EF%B7%BB&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=182992d1">
+<link rel="stylesheet" href="assets/css/site.css?v=be53cfba">
 <script>
 if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classList.add("on-netlify");
 </script>
@@ -64,7 +64,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+    <a class="btn btn--gold btn--sm" href="donate.html#give">Donate</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
   </div>
 </header>
@@ -76,7 +76,7 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
       <h1>A Masjid Built on Faith. A Community Ready to Grow.</h1>
       <p class="lead">For years, Masjid At-Taqwa has been a place of worship, learning and community for Muslims in Ann Arbor, Ypsilanti and surrounding areas.</p>
       <div class="btn-row">
-        <a class="btn btn--gold btn--lg" href="donate.html">Donate to the build-out</a>
+        <a class="btn btn--gold btn--lg" href="#give">Donate to the build-out</a>
         <a class="btn btn--outline btn--lg" href="#prayer">Today’s prayer times</a>
       </div>
     </div>
@@ -131,16 +131,23 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
       <p class="lead">By the grace of Allah (SWT) the masjid is ours and the main prayer hall is complete. Now we are building the sisters’ prayer area, improving the parking lot and creating a kids &amp; youth area. Help us continue, and earn the reward of Sadaqah Jariyah, by the permission of Allah.</p>
       <div class="progress" role="progressbar" aria-label="Raised toward the next goal" aria-valuemin="0" aria-valuemax="100"><span data-c-bar></span></div>
       <div class="progress-meta"><span><b data-c-raised>$600,000</b> raised of our next goal, <span data-c-goal>$850,000</span></span><span data-c-days></span></div>
+      <div class="stats">
+        <div class="stat"><span class="num num--gold" data-c-raised>$600,000</span><span class="lbl">Raised</span></div>
+        <div class="stat"><span class="num" data-c-goal>$850,000</span><span class="lbl">Next goal</span></div>
+        <div class="stat"><span class="num" data-c-left>$250,000</span><span class="lbl">To the next goal</span></div>
+        <div class="stat"><span class="num" data-c-total-short>$1.25M</span><span class="lbl">Total property amount</span></div>
+      </div>
       <div class="btn-row" style="margin-top:32px">
-        <a class="btn btn--gold btn--lg" href="donate.html">Donate now</a>
         <a class="btn btn--outline btn--lg" href="expansion.html">About the expansion</a>
+        <a class="btn btn--outline btn--lg" href="donate.html#ways">Other ways to give</a>
       </div>
     </div>
-    <div class="stats">
-      <div class="stat"><span class="num num--gold" data-c-raised>$600,000</span><span class="lbl">Raised</span></div>
-      <div class="stat"><span class="num" data-c-goal>$850,000</span><span class="lbl">Next goal</span></div>
-      <div class="stat"><span class="num" data-c-left>$250,000</span><span class="lbl">To the next goal</span></div>
-      <div class="stat"><span class="num" data-c-total-short>$1.25M</span><span class="lbl">Total property amount</span></div>
+    <div>
+      <div class="embed" id="give">
+        <iframe src="https://app.sifrcrm.com/embed/donate/fundraiser/together-new-era-new-home-193?primary_color=36599B&amp;max_width=470&amp;height=640&amp;include_image=0&amp;embed_token=eyJtYXNqaWRfaWQiOjQzLCJlbWJlZF9zaXRlX2lkIjoyN30%3D--f794a8e28ed9363b47118cbb3d3278a1abe562190440aa93805657348477bbf6" title="Secure donation form" style="height:640px;max-width:470px;margin:0 auto" loading="lazy" allow="payment"></iframe>
+        <script src="https://app.sifrcrm.com/embed/v1.js" async></script>
+      </div>
+      <p class="small give-note" data-give-note>Prefer Zelle, a check or LaunchGood? <a href="donate.html#ways">See other ways to give</a>.</p>
     </div>
   </div>
 </section>
@@ -265,6 +272,18 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
         </ul>
       </div>
     </div>
+    <!-- signup: on WordPress the plugin puts the masjid's Elementor sign-up form in place of this form -->
+    <div class="footer__signup" id="stay-connected">
+      <div>
+        <h3>Stay connected</h3>
+        <p>Masjid news, programs and announcements by email.</p>
+      </div>
+      <form class="signup-form" data-signup-preview>
+        <label class="visually-hidden" for="signup-email">Email address</label>
+        <input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn btn--gold" type="submit">Join</button>
+      </form>
+    </div>
     <div class="footer__bottom">
       <span>© <span data-year>2026</span> Masjid At-Taqwa. A registered 501(c)(3) non-profit.</span>
       <span>Prayer times from the masjid’s official timetable.</span>
@@ -274,10 +293,10 @@ if (/\.netlify\.app$/.test(location.hostname)) document.documentElement.classLis
 
 <div class="actionbar" aria-label="Quick actions">
   <a class="actionbar__next" href="prayer-times.html"><b data-next-label>—</b><span data-next-in></span></a>
-  <a class="btn btn--gold btn--sm" href="donate.html">Donate</a>
+  <a class="btn btn--gold btn--sm" href="donate.html#give">Donate</a>
 </div>
 
-<script src="data/prayer-times.js?v=2ed85bd3" defer></script>
-<script src="assets/js/site.js?v=bf180bfa" defer></script>
+<script src="data/prayer-times.js?v=f440ef7c" defer></script>
+<script src="assets/js/site.js?v=6ce5f88d" defer></script>
 </body>
 </html>
