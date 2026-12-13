@@ -53,3 +53,8 @@ It outputs WebP files at 1600 and 800px, plus a JPEG for link previews.
 ## Old site mirror
 
 `python3 tools/mirror.py` downloads the current live site again. `python3 tools/serve.py` serves it locally.
+
+## Local WordPress preview
+
+The [WordPress preview setup](wordpress-preview/README.md) runs the editable
+redesign in a separate local Docker instance.

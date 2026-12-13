@@ -1,0 +1,48 @@
+/* WordPress page sections share the Netlify palette and content grid. */
+body.wp-theme-hello-elementor { background-color: var(--surface); }
+#main .attaqwa-preview-section { display: block; padding: 0; }
+#main .attaqwa-preview-section .elementor-widget-html { margin: 0; }
+#main {
+  --content-gutter: clamp(24px, 5vw, 40px);
+  background: var(--surface);
+}
+#main .wrap { padding-inline: var(--content-gutter); }
+#main .address-card { padding-inline: clamp(32px, 4vw, 48px); }
+#main .address-card address { color: inherit; background: transparent; }
+
+/* Native Elementor hero widgets share the preview's typography and color. */
+#main .attaqwa-native-hero {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(40px, 7vw, 100px) var(--content-gutter);
+  gap: 0;
+}
+#main .attaqwa-native-inner .elementor-widget { max-width: 760px; }
+#main .attaqwa-native-hero h1 { color: var(--on-surface); }
+#main .attaqwa-native-eyebrow .elementor-heading-title {
+  color: var(--link);
+  font: 600 .78rem/1 var(--font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+#main .attaqwa-native-home {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+#main .attaqwa-native-copy, #main .attaqwa-native-actions { padding: 0; }
+#main .attaqwa-native-actions { display: flex; flex-direction: row; flex-wrap: wrap; gap: 14px; }
+#main .attaqwa-native-actions .elementor-widget { width: auto; }
+#main .attaqwa-native-actions a { border-radius: 999px; padding: 17px 24px; font-weight: 700; }
+#main .attaqwa-native-gold a { background: #c99b40; color: #17212e; }
+#main .attaqwa-native-outline a { background: transparent; color: var(--on-surface); border: 1px solid currentColor; }
+#main .attaqwa-native-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50% 50% 16px 16px; }
+@media (max-width: 860px) {
+  #main .attaqwa-native-home { grid-template-columns: 1fr; }
+  #main .attaqwa-native-photo img { aspect-ratio: 4 / 3; }
+}
