@@ -35,7 +35,7 @@
 
   /* layout */
   --max: 1180px;
-  --gutter: clamp(20px, 5vw, 40px);
+  --gutter: clamp(24px, 5vw, 40px);
   --section: clamp(48px, 6vw, 84px);
 
   /* motion (standard, low-bounce) */
@@ -145,9 +145,8 @@ p { margin: 0 0 1em; }
 /* ---------- hero ---------- */
 .hero { padding: clamp(40px, 6vw, 88px) 0 var(--section); }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-.hero__badge { display: inline-flex; align-items: center; gap: 10px; background: var(--primary-container); color: var(--on-primary-container); border-radius: var(--r-full); padding: 8px 16px 8px 10px; font-size: .9rem; font-weight: 500; margin-bottom: 24px; }
-.hero__badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px rgba(54,89,155,.18); }
 .hero p.lead { margin-bottom: 32px; }
+.hero .btn-row { gap: 14px; }
 .arch { border-radius: 999px 999px var(--r-xl) var(--r-xl); overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface-container); position: relative; }
 .arch img { width: 100%; height: 100%; object-fit: cover; }
 .arch-frame { position: relative; padding: 14px; border: 1.5px solid var(--secondary); border-radius: 999px 999px 40px 40px; }
@@ -357,43 +356,31 @@ p { margin: 0 0 1em; }
 .actionbar__next { color: #fff; text-decoration: none; }
 .actionbar__next span { color: #c9d6e6; }
 
-/* ---------- theme switch + dark mode ---------- */
-.theme-btn { width: 44px; height: 44px; flex: none; border-radius: var(--r-full); border: 1px solid var(--outline); background: transparent; color: var(--on-surface); cursor: pointer; display: grid; place-items: center; transition: background-color var(--dur) var(--ease); }
-.theme-btn:hover { background: var(--surface-container); }
-.theme-btn svg { width: 20px; height: 20px; }
-.theme-btn .i-sun, [data-theme="dark"] .theme-btn .i-moon { display: none; }
-[data-theme="dark"] .theme-btn .i-sun { display: block; }
-.header .theme-btn { margin-left: 4px; }
-@media (max-width: 960px) { .header .theme-btn { margin-left: auto; } .menu-btn { margin-left: 0; } }
-.brand .logo-on-dark, [data-theme="dark"] .brand .logo-on-light { display: none; }
-[data-theme="dark"] .brand .logo-on-dark { display: block; }
-
+/* ---------- dark palette ---------- */
 [data-theme="dark"] {
   color-scheme: dark;
-  /* charcoal (neutral grey) background; blue bands use the same royal as light mode */
   --link: #a9bdea;
   --primary-container: #2c4677;
   --on-primary-container: #dbe4f7;
   --secondary-container: #3a2f18;
-  --surface: #18191c;
-  --surface-container-low: #1e1f23;
-  --surface-container: #27292e;
-  --surface-dark: #294475;
-  --on-surface: #ececee;
-  --on-surface-variant: #a9acb4;
-  --outline: #34373d;
+  --surface: #131c30;
+  --surface-container-low: #18233a;
+  --surface-container: #213052;
+  --surface-dark: #1f3563;
+  --on-surface: #e8edf6;
+  --on-surface-variant: #a9b5cc;
+  --outline: #2f3f61;
   --focus: #8fb0ff;
-  --card: #212226;
-  --row-alt: #1d1e22;
-  --header-bg: rgba(24, 25, 28, .9);
+  --card: #1a2640;
+  --row-alt: #1c2943;
+  --header-bg: rgba(19, 28, 48, .9);
 }
-[data-theme="dark"] .hero__badge::before { background: var(--link); }
 [data-theme="dark"] .section--dark { border-block: 0; }
 [data-theme="dark"] .cta-band, [data-theme="dark"] .countdown, [data-theme="dark"] .prayer__head { background: #36599b; }
 [data-theme="dark"] .card--tint { background: var(--surface-container); }
 
 /* ---------- address card (replaces the map) ---------- */
-.address-card { background: var(--primary); color: #fff; border-radius: var(--r-xl); padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 6px; }
+.address-card { background: var(--primary); color: #fff; border-radius: var(--r-xl); padding: clamp(32px, 4vw, 48px); display: flex; flex-direction: column; gap: 6px; }
 [data-theme="dark"] .address-card { background: #36599b; }
 .address-card .eyebrow { color: var(--secondary); }
 .address-card address { font: 500 clamp(1.6rem, 3vw, 2.2rem)/1.2 var(--font-display); font-style: normal; letter-spacing: -0.015em; margin-bottom: 22px; }

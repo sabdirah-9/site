@@ -290,23 +290,6 @@
     });
     setText("[data-year]", String(new Date().getFullYear()));
 
-    // light / dark switch (choice is remembered on this device)
-    var root = document.documentElement;
-    $$("[data-theme-toggle]").forEach(function (t) {
-      var sync = function () {
-        var dark = root.getAttribute("data-theme") === "dark";
-        t.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-        t.setAttribute("aria-pressed", String(dark));
-      };
-      sync();
-      t.addEventListener("click", function () {
-        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        try { localStorage.setItem("theme", next); } catch (e) {}
-        sync();
-      });
-    });
-
     // phone action bar: tuck away while scrolling down, return on scroll up
     var bar = $(".actionbar");
     if (bar) {
