@@ -11,7 +11,7 @@ Suggested hashtags for any post:
 
 ## 01-progress.png: Progress toward the next goal
 
-Alhamdulillah, $700,000 raised! 🤲
+Alhamdulillah, $600,000 raised! 🤲
 
 By the grace of Allah (SWT) and the generosity of our community, we are getting closer every day. Our next goal is $850,000, on the way to the $1.25 million total property amount.
 

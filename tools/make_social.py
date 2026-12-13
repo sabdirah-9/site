@@ -5,12 +5,14 @@ Each post is a small HTML page rendered with headless Chrome.
 Output: social/NN-name.png  (+ social/captions.md is written by hand)
 
 Edit the numbers below when the campaign moves, then run:
-    python3 tools/make_social.py
+    python3 tools/make_social.py          (all posts)
+    python3 tools/make_social.py 01 06    (only posts whose names start with 01 or 06)
 """
 import os
 import subprocess
+import sys
 
-RAISED = 700_000
+RAISED = 600_000
 NEXT_GOAL = 850_000
 TOTAL = 1_250_000
 SITE = "masjidattaqwa.org"
@@ -207,19 +209,21 @@ body{{background:{CREAM}}}
 def main():
     os.makedirs(WORK, exist_ok=True)
     procs = []
-    for name, html in POSTS:
+    only = sys.argv[1:]
+    posts = [(n, h) for n, h in POSTS if not only or any(n.startswith(o) for o in only)]
+    for name, html in posts:
         path = os.path.join(WORK, name + ".html")
         with open(path, "w") as f:
             f.write(html)
         procs.append(subprocess.Popen([
             CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
-            "--virtual-time-budget=6000", "--force-device-scale-factor=1",
+            "--timeout=8000", "--force-device-scale-factor=1",
             "--user-data-dir=" + os.path.join(WORK, ".chrome-" + name),
             "--window-size=1080,1350", "--screenshot=" + os.path.join(OUT, name + ".png"),
             "file://" + path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
     for p in procs:
         p.wait()
-    print("made", len(POSTS), "posts in", OUT)
+    print("made", len(posts), "posts in", OUT)
 
 
 if __name__ == "__main__":
