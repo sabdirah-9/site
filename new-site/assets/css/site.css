@@ -446,49 +446,58 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- printable monthly timetable (Prayer Times page) ----------
-   Built for paper: works in black & white (blue prints as dark grey, tints as light grey). */
+   Built for paper: works in black & white (blue prints as dark grey, tints as light grey).
+   Sizes are in sheet pixels (--px), drawn for Letter paper, where the sheet is 748px wide. Where the
+   browser has container units, --px follows the sheet's width, so the sheet keeps its shape on any
+   paper, margins or phone and stays on one page, even where the browser adds its own footer or prints
+   bigger pixels (Safari on iPhone does both). */
 .print-sheet { display: none; }
 @media print {
   @page { size: letter portrait; margin: 9mm; }
-  html, body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+  /* light paper even though the site is dark: Chrome paints the page margins in the page's colour scheme */
+  html, body { color-scheme: light !important; background: #fff !important; padding: 0 !important; margin: 0 !important; }
   body:has(.print-sheet:not(:empty)) > *:not(main),
   body:has(.print-sheet:not(:empty)) main > *:not(.print-sheet) { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; }
-  .print-sheet { display: block; color: #111; font-family: var(--font-body); }
+  .print-sheet { display: block; container-type: inline-size; color: #111; font-family: var(--font-body); }
 }
-.ps { --b: #36599b; --b2: #294475; --g: #c79b45; --iq: #edf1f8; --fri: #ecd59e; color: #111; }
-.ps-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; background: var(--b2); color: #fff; border-radius: 14px 14px 0 0; padding: 12px 20px; }
-.ps-head img { height: 64px; width: auto; }
+.ps { container-type: inline-size; --px: 1px; --b: #36599b; --b2: #294475; --g: #c79b45; --iq: #edf1f8; --fri: #ecd59e; color: #111; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@supports (width: 1cqw) { .ps { --px: calc(100cqw / 748); } }
+/* landscape paper (Safari lets you choose it): the page is wider than any portrait page, so print the
+   sheet narrower, and it still fits the page's height */
+@container (min-width: 850px) { .ps { width: 52%; margin: 0 auto; } }
+.ps-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: calc(18 * var(--px)); background: var(--b2); color: #fff; border-radius: calc(14 * var(--px)) calc(14 * var(--px)) 0 0; padding: calc(12 * var(--px)) calc(20 * var(--px)); }
+.ps-head img { height: calc(64 * var(--px)); width: auto; }
 .ps-title { text-align: center; }
-.ps-title b { display: block; font: 600 30px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
-.ps-title span { display: block; margin-top: 6px; font: 500 12px/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #f0dcae; }
-.ps-side { text-align: right; font: 500 10.5px/1.35 var(--font-body); }
-.ps-side b { display: block; font: 600 15px/1.2 var(--font-display); letter-spacing: .02em; }
-.ps-rule { height: 4px; background: var(--g); }
-.ps-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 10.5px; line-height: 1.1; border: 1.5px solid var(--b2); border-top: 0; }
-.ps-table th { background: var(--b); color: #fff; font: 700 9.5px/1.1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; padding: 5px 2px 3px; border-left: 1px solid rgba(255,255,255,.35); }
-.ps-table thead tr + tr th { background: var(--b2); font-size: 7.5px; letter-spacing: .08em; padding: 3px 2px 4px; }
-.ps-table td { padding: 3.6px 2px; text-align: center; border-top: 1px solid #d5dbe6; border-left: 1px solid #d5dbe6; }
-.ps-table td.d { font: 700 12px/1 var(--font-body); width: 26px; }
-.ps-table td.wd { font-weight: 600; text-transform: uppercase; font-size: 9px; letter-spacing: .06em; width: 32px; text-align: left; padding-left: 5px; border-left: 0; }
-.ps-table td.hj { color: #444; width: 30px; }
+.ps-title b { display: block; font: 600 calc(30 * var(--px))/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
+.ps-title span { display: block; margin-top: calc(6 * var(--px)); font: 500 calc(12 * var(--px))/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #f0dcae; }
+.ps-side { text-align: right; font: 500 calc(10.5 * var(--px))/1.35 var(--font-body); }
+.ps-side b { display: block; font: 600 calc(15 * var(--px))/1.2 var(--font-display); letter-spacing: .02em; }
+.ps-rule { height: calc(4 * var(--px)); background: var(--g); }
+.ps-table { width: 100%; margin: 0; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: calc(10.5 * var(--px)); line-height: 1.1; border: calc(1.5 * var(--px)) solid var(--b2); border-top: 0; }
+.ps-table th { background: var(--b); color: #fff; font: 700 calc(9.5 * var(--px))/1.1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; padding: calc(5 * var(--px)) calc(2 * var(--px)) calc(3 * var(--px)); border: 0; border-left: calc(1 * var(--px)) solid rgba(255,255,255,.35); }
+.ps-table thead tr + tr th { background: var(--b2); font-size: calc(7.5 * var(--px)); letter-spacing: .08em; padding: calc(3 * var(--px)) calc(2 * var(--px)) calc(4 * var(--px)); }
+.ps-table td { padding: calc(3.1 * var(--px)) calc(2 * var(--px)); text-align: center; vertical-align: middle; border: 0; border-top: calc(1 * var(--px)) solid #d5dbe6; border-left: calc(1 * var(--px)) solid #d5dbe6; }
+.ps-table td.d { font: 700 calc(12 * var(--px))/1 var(--font-body); width: calc(26 * var(--px)); }
+.ps-table td.wd { font-weight: 600; text-transform: uppercase; font-size: calc(9 * var(--px)); letter-spacing: .06em; width: calc(32 * var(--px)); text-align: left; padding-left: calc(5 * var(--px)); border-left: 0; }
+.ps-table td.hj { color: #444; width: calc(30 * var(--px)); }
 .ps-table td.hj.m1 { font-weight: 700; color: #111; }
 .ps-table td.iq { background: var(--iq); font-weight: 700; }
-.ps-table td.iq.chg { outline: 1.5px solid #111; outline-offset: -3px; }
+.ps-table td.iq.chg { outline: calc(1.5 * var(--px)) solid #111; outline-offset: calc(-3 * var(--px)); }
 .ps-table td.sr { color: #444; font-style: italic; }
-.ps-table tr.fri td { background: var(--fri); border-top: 1.5px solid #5c4a1f; border-bottom: 1.5px solid #5c4a1f; }
+.ps-table tr.fri td { background: var(--fri); border-top: calc(1.5 * var(--px)) solid #5c4a1f; border-bottom: calc(1.5 * var(--px)) solid #5c4a1f; }
 .ps-table tr.fri td.wd { font-weight: 800; }
-.ps-table tr.fri td.jm { font: 800 8.5px/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
-.ps-table tbody tr.wk td { border-top: 2px solid var(--b2); }
-.ps-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-.ps-box { border: 1.5px solid var(--b2); border-radius: 12px; padding: 10px 12px; font-size: 10px; line-height: 1.4; }
-.ps-box h4 { margin: 0 0 6px; font: 700 10px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--b2); }
-.ps-jm { display: flex; gap: 6px; flex-wrap: wrap; }
+.ps-table tr.fri td.jm { font: 800 calc(8.5 * var(--px))/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.ps-table tbody tr.wk td { border-top: calc(2 * var(--px)) solid var(--b2); }
+.ps-foot { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--px)); margin-top: calc(10 * var(--px)); }
+.ps-box { border: calc(1.5 * var(--px)) solid var(--b2); border-radius: calc(12 * var(--px)); padding: calc(10 * var(--px)) calc(12 * var(--px)); font-size: calc(10 * var(--px)); line-height: 1.4; }
+.ps-box h4 { margin: 0 0 calc(6 * var(--px)); font: 700 calc(10 * var(--px))/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--b2); }
+.ps-jm { display: flex; gap: calc(6 * var(--px)); flex-wrap: wrap; }
 .ps-foot > .ps-box:first-child { display: flex; flex-direction: column; justify-content: center; }
-.ps-foot > .ps-box:first-child h4 { margin-bottom: 10px; }
-.ps-jm span { border: 1.5px solid var(--b2); border-radius: 999px; padding: 3px 8px; font-weight: 700; font-size: 10.5px; }
-.ps-give { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--fri); }
-.ps-give b { display: block; font: 600 14px/1.15 var(--font-display); }
-.ps-give img { width: 74px; height: 74px; }
-.ps-strip { margin-top: 10px; background: var(--b2); color: #fff; border-radius: 0 0 14px 14px; padding: 7px 14px; text-align: center; font: 500 10px/1.3 var(--font-body); letter-spacing: .04em; }
+.ps-foot > .ps-box:first-child h4 { margin-bottom: calc(10 * var(--px)); }
+.ps-jm span { border: calc(1.5 * var(--px)) solid var(--b2); border-radius: 999px; padding: calc(3 * var(--px)) calc(8 * var(--px)); font-weight: 700; font-size: calc(10.5 * var(--px)); }
+.ps-give { display: grid; grid-template-columns: 1fr auto; gap: calc(10 * var(--px)); align-items: center; background: var(--fri); }
+.ps-give b { display: block; font: 600 calc(14 * var(--px))/1.15 var(--font-display); }
+.ps-give img { width: calc(74 * var(--px)); height: calc(74 * var(--px)); }
+.ps-strip { margin-top: calc(10 * var(--px)); background: var(--b2); color: #fff; border-radius: 0 0 calc(14 * var(--px)) calc(14 * var(--px)); padding: calc(7 * var(--px)) calc(14 * var(--px)); text-align: center; font: 500 calc(10 * var(--px))/1.3 var(--font-body); letter-spacing: .04em; }
 .ps-strip b { color: #f0dcae; }
